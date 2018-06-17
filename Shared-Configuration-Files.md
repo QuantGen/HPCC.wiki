@@ -1,4 +1,4 @@
-Use our shared configuration files:
+To use our shared configuration files, paste the following two lines into your terminal:
 
     echo -e "\nsource /mnt/research/quantgen/tools/configfiles/bash/bashrc" >> ~/.bashrc
     echo -e "\nsource /mnt/research/quantgen/tools/configfiles/bash/bash_profile" >> ~/.bash_profile
