@@ -1,4 +1,4 @@
-To use our shared configuration files, paste the following two lines into your terminal:
+To use our shared configuration files, paste the following two lines into your terminal and reconnect to the HPCC:
 
     echo -e "\nsource /mnt/research/quantgen/tools/configfiles/bash/bashrc" >> ~/.bashrc
     echo -e "\nsource /mnt/research/quantgen/tools/configfiles/bash/bash_profile" >> ~/.bash_profile
