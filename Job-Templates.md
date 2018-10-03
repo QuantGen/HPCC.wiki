@@ -9,7 +9,6 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%j
-#SBATCH --mail-type=FAIL,BEGIN,END
 
 cd $SLURM_SUBMIT_DIR
 Rscript myJob.R
@@ -26,7 +25,6 @@ Rscript myJob.R
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
-#SBATCH --mail-type=FAIL,BEGIN,END
 #SBATCH --array=1-5
 
 cd $SLURM_SUBMIT_DIR
