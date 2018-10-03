@@ -1,25 +1,20 @@
 # Regular jobs
 
-## myJob.batch
-
 ```
-#!/usr/bin/bash --login
+#!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%j
 
-cd $SLURM_SUBMIT_DIR
-Rscript myJob.R
+message("Hello World!")
 ```
 
 # Array jobs
 
-## myJob.batch
-
 ```
-#!/usr/bin/bash --login
+#!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --cpus-per-task=1
@@ -27,15 +22,7 @@ Rscript myJob.R
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
 #SBATCH --array=1-5
 
-cd $SLURM_SUBMIT_DIR
-Rscript myJob.R $SLURM_ARRAY_TASK_ID
-```
-
-## myJob.R
-
-```
-args <- commandArgs(trailingOnly = TRUE)
-arrayID <- args[1]
+message("Hello World!")
 ```
 
 # Job Defaults
