@@ -71,7 +71,8 @@ The above files may change as new versions of GTEx results are released.
 
 Also, check the existence of these files before running the pipeline as some folders may have been renamed or updated.
 
-**Study files**: There study file must be an ASCII file with SNPs in rows and at least two columns, one with the `rs-IDs` and one with the statistic used to determine "significance" (e.g., `pvalue`).
+**Study files**: 
+There study file must be an ASCII file with SNPs in rows and at least two columns, one with the `rs-IDs` and one with the statistic used to determine "significance" (e.g., `pvalue`).
 
 **Parameter file**: 
 
