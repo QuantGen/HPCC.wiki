@@ -14,9 +14,7 @@ Where:
     - `m`: number of SNPs that are eQTL in GTEx (red balls in GTEx)
     - `n`: number of SNPs that are not eQTL in GTEx (blue balls in GTEx)
     - `k`: number of SNPs significant in the study (red balls in the study)
-    - `q`:  number of SNPs significant in both GTEx and the study
-
-```
+    - `q`:  number of SNPs significant in both GTEx and the study.
 
 ### Location
 
