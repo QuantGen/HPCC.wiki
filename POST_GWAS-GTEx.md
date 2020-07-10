@@ -45,11 +45,11 @@ The **logs** folder contains logs produced by each job (this will be cleaned per
 
 ### Steps in running your enrichment analysis:
 
-  (1) Create your parameter file (copy an existing one and modify the parameter values are needed).
-  (2) Create your own submission file (copy an existing one and modify the parameter values are needed).
-  (3) Submit your job using `squeue`, this will dispatch 48 jobs, one per tissue.
-  (4) Monitor your job using `qstat -u [username]` and by looking at the log files
-  (5) Once the jobs are finished, run collectResults.R (can be run in a development node), you need to update the parameter file within this script.
+  1) Create your parameter file (copy an existing one and modify the parameter values are needed).
+  2) Create your own submission file (copy an existing one and modify the parameter values are needed).
+  3) Submit your job using `squeue`, this will dispatch 48 jobs, one per tissue.
+  4) Monitor your job using `qstat -u [username]` and by looking at the log files
+  5) Once the jobs are finished, run collectResults.R (can be run in a development node), you need to update the parameter file within this script.
 
 
 **Note**: Please do not modify the R-scripts. If you find problems please contact me (gustavoc@msu.edu).
