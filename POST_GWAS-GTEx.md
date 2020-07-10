@@ -2,7 +2,21 @@
 
 This pipeline performs enrichment analysis of GWA results using cis-eQTL results from GTEx.
 
-The pipeline uses a hyper-geometric test. A good reference for this test is [Falcon and Gentelman](https://link.springer.com/chapter/10.1007/978-0-387-77240-0_14). Briefly, in this test we have two urns (the study and GTEx), in each bag we have significant (red-balls) and non-significant (blue-balls) results. 
+The pipeline uses a hyper-geometric test. A good reference for this test is [Falcon and Gentelman](https://link.springer.com/chapter/10.1007/978-0-387-77240-0_14). 
+
+Briefly, in this test we have two urns (the study and GTEx), in each bag we have significant (red-balls) and non-significant (blue-balls) results. The p-value for enrichment is obtained using
+
+```r
+   pval=phyper(m=m,n=n,k=k,q=q,lower.tail=F)
+```
+
+Where: 
+    - `m`: number of SNPs that are eQTL in GTEx (red balls in GTEx)
+    - `n`: number of SNPs that are not eQTL in GTEx (blue balls in GTEx)
+    - `k`: number of SNPs significant in the study (red balls in the study)
+    - `q`:  number of SNPs significant in both GTEx and the study
+
+```
 
 
 ### Location
