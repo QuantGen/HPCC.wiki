@@ -25,19 +25,36 @@ Where:
 
 ### Structure
 
-The pipeline has three folder:
+The pipeline has four folders:
 
   - code 
   - jobs
   - parameters
+  - logs
 
 The **code** folder contains two R scripts, one rungs the jobs (across tissues) and one collects results. 
 
-The **parameters** file contains files specifying parameters for a particular analysis, you should generate your own parameter file.
+The **parameters** file contains files specifying parameters for a particular analysis, *you should generate your own parameter file*.
 
-The **jobs** file contains script for submission, you should generate your own submission file.
+The **jobs** file contains script for submission, *you should generate your own submission file*.
+
+The **logs** folder contains logs produced by each job (this will be cleaned periodically).
+
+**Note**: you should save your outputs in another folder, within your project. You will specify the location of outputs in the parameter file.
 
 
+### Steps in running your enrichment analysis:
+
+  (1) Create your parameter file (copy an existing one and modify the parameter values are needed).
+  (2) Create your own submission file (copy an existing one and modify the parameter values are needed).
+  (3) Submit your job using `squeue`, this will dispatch 48 jobs, one per tissue.
+  (4) Monitor your job using `qstat -u [username]` and by looking at the log files
+  (5) Once the jobs are finished, run collectResults.R (can be run in a development node), you need to update the parameter file within this script.
+
+
+**Note**: Please do not modify the R-scripts. If you find problems please contact me (gustavoc@msu.edu).
+
+ 
 ### Input data
 
 This pipeline uses four main inputs:
