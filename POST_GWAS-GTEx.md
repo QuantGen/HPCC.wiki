@@ -11,6 +11,7 @@ Briefly, in this test we have two urns (the study and GTEx), in each bag we have
 ```
 
 Where: 
+
     - `m`: number of SNPs that are eQTL in GTEx (red balls in GTEx)
     - `n`: number of SNPs that are not eQTL in GTEx (blue balls in GTEx)
     - `k`: number of SNPs significant in the study (red balls in the study)
