@@ -23,6 +23,21 @@ Where:
   /mnt/research/quantgen/projects/POST_GWAS/GTEX_EQTL/
 ```
 
+### Structure
+
+The pipeline has three folder:
+
+  - code 
+  - jobs
+  - parameters
+
+The **code** folder contains two R scripts, one rungs the jobs (across tissues) and one collects results. 
+
+The **parameters** file contains files specifying parameters for a particular analysis, you should generate your own parameter file.
+
+The **jobs** file contains script for submission, you should generate your own submission file.
+
+
 ### Input data
 
 This pipeline uses four main inputs:
