@@ -75,3 +75,5 @@ For typical R jobs, there is no need to specify the following parameters:
 - `--nodes=1`
 - `--ntasks=1`
 - `--cpus-per-task=1`
+
+If you feel the need to throw more nodes, tasks, or threads at a problem, consider a split-compute-combine approach using array jobs first. For R jobs, this approach is generally faster and results in shorter queue times.
