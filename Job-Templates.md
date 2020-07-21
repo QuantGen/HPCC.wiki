@@ -28,7 +28,7 @@ echo "Hello World!"
 
 ## R Scripts
 
-These templates combine submission script and R code. You can still have a separate submission script that makes use `R CMD BATCH` or preferably `Rscript`. Arguments can be passed as environment variables, for example using `sbatch --export=ALL,NAME=VALUE` and `Sys.getenv("NAME")` in R.
+These templates combine submission script and R code. You can still have a separate submission script that makes use `R CMD BATCH` or preferably `Rscript`.
 
 ### Regular Jobs
 
@@ -54,6 +54,19 @@ message("Hello World!")
 
 message("Hello World!")
 ```
+
+### How to pass arguments
+
+There are two ways you can pass arguments to R:
+* Using arguments:
+  * Set arguments: `sbatch script.R args`
+  * Get arguments: `args <- commandArgs(trailingOnly = TRUE)` (consider `optparse` package or alternatives)
+* Using environment variables (name-value pairs):
+  * Set arguments:
+    * `NAME=VALUE sbatch script.R`
+    * `export NAME=VALUE; sbatch script.R`
+    * `sbatch --export=ALL,NAME=VALUE script.R` (in this case you **MUST** specify `ALL` otherwise the job will execute in an incomplete environment that does not contain R)
+  * Get arguments: `Sys.getenv("NAME")`
 
 ## Job Defaults
 
