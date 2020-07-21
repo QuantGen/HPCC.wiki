@@ -1,11 +1,9 @@
-Slurm does not run jobs in a login shell anymore, which means that our shared configuration files are not automatically loaded. It is therefore very important to start shell scripts with `#!/usr/bin/bash --login` and R scripts with `#!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper`, otherwise the job will not have access to R and other tools used in the group.
-
 ## Shell Scripts
 
 ### Regular Jobs
 
 ```
-#!/usr/bin/bash --login
+#!/usr/bin/env bash
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
@@ -17,7 +15,7 @@ echo "Hello World!"
 ### Array Jobs
 
 ```
-#!/usr/bin/bash --login
+#!/usr/bin/env bash
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
@@ -30,12 +28,12 @@ echo "Hello World!"
 
 ## R Scripts
 
-These templates combine submission script and R code. You can still have a separate submission script that makes use `R CMD BATCH` or preferably `Rscript`. Arguments can be passed as environment variables using `sbatch --export="NAME=VALUE"` and `Sys.getenv("NAME")` in R.
+These templates combine submission script and R code. You can still have a separate submission script that makes use `R CMD BATCH` or preferably `Rscript`. Arguments can be passed as environment variables, for example using `sbatch --export=ALL,NAME=VALUE` and `Sys.getenv("NAME")` in R.
 
 ### Regular Jobs
 
 ```
-#!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
+#!/usr/bin/env Rscript
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
@@ -47,7 +45,7 @@ message("Hello World!")
 ### Array Jobs
 
 ```
-#!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
+#!/usr/bin/env Rscript
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
