@@ -8,7 +8,6 @@ Slurm does not run jobs in a login shell anymore, which means that our shared co
 #!/usr/bin/bash --login
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
-#SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%j
 
@@ -21,7 +20,6 @@ echo "Hello World!"
 #!/usr/bin/bash --login
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
-#SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
 #SBATCH --array=1-5
@@ -40,7 +38,6 @@ These templates combine submission script and R code. You can still have a separ
 #!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
-#SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%j
 
@@ -53,7 +50,6 @@ message("Hello World!")
 #!/mnt/research/quantgen/tools/scripts/Rscript_login_shell_wrapper
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
-#SBATCH --cpus-per-task=1
 #SBATCH --mem=20gb
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
 #SBATCH --array=1-5
@@ -67,3 +63,4 @@ For typical R jobs, there is no need to specify the following parameters:
 
 - `--nodes=1`
 - `--ntasks=1`
+- `--cpus-per-task=1`
