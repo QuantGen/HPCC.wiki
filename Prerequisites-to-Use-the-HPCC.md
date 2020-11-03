@@ -3,3 +3,4 @@
 - Familiarity with iCER's HPCC
     - Read iCER's [HPCC Documentation and User Manual](https://wiki.hpcc.msu.edu/display/hpccdocs/Documentation+and+User+Manual)
     - Check iCER's [upcoming seminars and workshops](https://icer.msu.edu/upcoming-workshops) calendar for the next monthly "Introduction to HPCC" workshop
+    - Follow iCER's [Announcements blog](https://wiki.hpcc.msu.edu/pages/viewrecentblogposts.action?key=Announce) to be aware of outages (scheduled or not)
