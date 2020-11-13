@@ -1,5 +1,12 @@
 ## GWAS using predefined traits
 
+Prerequisites:
+- Check if your trait of interest corresponds to one of the subdirectories in `/mnt/research/quantgen/projects/UKB/PIPELINE500/output/adjusted_phenotypes` and set the `trait` variable accordingly
+    ```R
+    trait <- "height"
+    ```
+
+Steps:
 1. Load libraries
     ```R
     library(BGData)
@@ -7,7 +14,7 @@
 2. Define paths
     ```R
     inputPath <- "/mnt/research/quantgen/projects/UKB/PIPELINE500/output"
-    outputPath <- "~/hurz"
+    outputPath <- "..."
     ```
 3. Load cohort of unrelated whites
     ```R
@@ -20,7 +27,7 @@
     ```
 5. Load phenotypes
     ```R
-    phenotypesPath <- paste0(inputPath, "/adjusted_phenotypes/height/whites_unrelated_0.05/calls/trait.tsv")
+    phenotypesPath <- paste0(inputPath, "/adjusted_phenotypes/", trait, "/whites_unrelated_0.05/calls/trait.tsv")
     adjustedPhenotypes <- read.table(phenotypesPath, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
     adjustedPhenotypes[["FID"]] <- as.character(adjustedPhenotypes[["FID"]])
     adjustedPhenotypes[["IID"]] <- as.character(adjustedPhenotypes[["IID"]])
@@ -32,7 +39,7 @@
 7. Perform GWAS
     ```R
     coeffs <- GWAS(
-        formula = adjusted_height ~ 1,
+        formula = as.formula(paste0("adjusted_", trait, " ~ 1")),
         data = DATA,
         method = "rayOLS",
         i = samples,
