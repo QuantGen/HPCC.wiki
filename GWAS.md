@@ -1,4 +1,49 @@
-## How to perform a GWAS
+## GWAS using predefined traits
+
+1. Load libraries
+    ```R
+    library(BGData)
+    ```
+2. Define paths
+    ```R
+    inputPath <- "/mnt/research/quantgen/projects/UKB/PIPELINE500/output"
+    outputPath <- "~/hurz"
+    ```
+3. Load cohort of unrelated whites
+    ```R
+    cohortPath <- paste0(inputPath, "/cohorts/whites_unrelated_0.05/calls/cohort.txt")
+    samples <- scan(cohortPath, what = character(), quiet = TRUE)
+    ```
+4. Load genotypes (as BGData object)
+    ```R
+    load.BGData(paste0(inputPath, "/BGData/whites/calls/BGData.RData")) # loads 'DATA'
+    ```
+5. Load phenotypes
+    ```R
+    phenotypesPath <- paste0(inputPath, "/adjusted_phenotypes/height/whites_unrelated_0.05/calls/trait.tsv")
+    adjustedPhenotypes <- read.table(phenotypesPath, header = TRUE, sep = "\t", stringsAsFactors = FALSE)
+    adjustedPhenotypes[["FID"]] <- as.character(adjustedPhenotypes[["FID"]])
+    adjustedPhenotypes[["IID"]] <- as.character(adjustedPhenotypes[["IID"]])
+    ```
+6. Merge adjusted phenotypes into BGData object
+    ```R
+    DATA@pheno <- orderedMerge(DATA@pheno, adjustedPhenotypes)
+    ```
+7. Perform GWAS
+    ```R
+    coeffs <- GWAS(
+        formula = adjusted_height ~ 1,
+        data = DATA,
+        method = "rayOLS",
+        i = samples,
+        chunkSize = 2500,
+        nCores = 1,
+        verbose = TRUE
+    ) # will take ~1.5 hours
+    save(coeffs, file = paste0(outputPath, "/GWAS.RData"))
+    ```
+
+## GWAS from scratch
 
 1. Load libraries
     ```R
