@@ -7,6 +7,7 @@
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
+#SBATCH --account=quantgen
 #SBATCH --output=/mnt/research/quantgen/logs/%j
 
 echo "Hello World!"
@@ -19,6 +20,7 @@ echo "Hello World!"
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
+#SBATCH --account=quantgen
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
 #SBATCH --array=1-5
 
@@ -37,6 +39,7 @@ These templates combine submission script and R code. You can still have a separ
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
+#SBATCH --account=quantgen
 #SBATCH --output=/mnt/research/quantgen/logs/%j
 
 message("Hello World!")
@@ -49,6 +52,7 @@ message("Hello World!")
 #SBATCH --job-name=myJob
 #SBATCH --time=4:00:00
 #SBATCH --mem=20gb
+#SBATCH --account=quantgen
 #SBATCH --output=/mnt/research/quantgen/logs/%A_%a
 #SBATCH --array=1-5
 
