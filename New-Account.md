@@ -7,4 +7,5 @@ To get access to the HPCC:
 2. PI needs to request an HPCC account at http://contact.icer.msu.edu/account.
 3. PI needs to request the new user to be added to the `quantgen` group at http://www.hpcc.msu.edu/contact.
 4. One of the coordinators of the `quantgen` Slurm account needs to add the new user to the buy-in account: `sacctmgr add user account=quantgen name=USERNAME` (to get a list of coordinators: `sacctmgr list account name=quantgen WithCoordinator`)
-5. New user needs to enable the `quantgen` shared configuration: https://github.com/QuantGen/HPCC/wiki/Shared-Configuration-Files
+5. New user needs to change his default Slurm account from `general` to `quantgen`: `sacctmgr modify user where user=USERNAME set defaultaccount=quantgen`
+6. New user needs to enable the `quantgen` shared configuration: https://github.com/QuantGen/HPCC/wiki/Shared-Configuration-Files
